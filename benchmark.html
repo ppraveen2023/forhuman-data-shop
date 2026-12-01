@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ForHuman Benchmark</title>
+  <meta name="description" content="How ForHuman egocentric data compares with public egocentric datasets: volume, sensors, 3D hand pose, licensing and delivery format." />
+  <meta name="theme-color" content="#000000" />
+  <link rel="icon" href="https://www.forhuman.in/icon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Martian+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/site.css" />
+</head>
+<body>
+  <div id="draft-bar" hidden></div>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="logo" href="index.html"><b>For</b>Human<small>Data shop</small></a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
+      <nav class="nav" id="nav">
+        <a href="index.html#configure">Configure</a>
+        <a href="index.html#availability">Availability</a>
+        <a href="index.html#delivery">Delivery</a>
+        <a href="#compare">Compare</a>
+        <a href="#quality">Quality</a>
+        <a href="#models">Models</a>
+        <a href="index.html#samples" class="btn btn-primary btn-sm">Request samples</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <p class="kicker"><b>[00]</b>Benchmark</p>
+        <h1>How our data<br /><em>compares.</em></h1>
+        <p class="lede">ForHuman next to the egocentric datasets robot labs already know: volume, sensors, 3D hand pose, licensing and how the data arrives. Public figures come from each dataset's own page.</p>
+        <div class="stats" id="bm-stats"></div>
+      </div>
+    </section>
+
+    <section id="compare">
+      <div class="wrap">
+        <p class="kicker"><b>[01]</b>Side by side</p>
+        <h2>Dataset comparison.</h2>
+        <p class="lede">Filter to what matters for your training run. Most public datasets are research only, which rules them out for a commercial model.</p>
+        <div class="cmp-tools" id="cmp-tools"></div>
+        <div class="tbl-scroll"><table class="tbl cmp" id="cmp-table"></table></div>
+        <p class="note" id="cmp-note"></p>
+      </div>
+    </section>
+
+    <section id="volume">
+      <div class="wrap">
+        <p class="kicker"><b>[02]</b>Volume</p>
+        <h2>Hours of egocentric video, <em>log scale.</em></h2>
+        <p class="lede">Hours per dataset. The bar length is on a log scale so the small lab datasets stay visible.</p>
+        <div class="bars" id="bars"></div>
+      </div>
+    </section>
+
+    <section id="quality">
+      <div class="wrap">
+        <p class="kicker"><b>[03]</b>Quality</p>
+        <h2>What we measure <em>on every delivery.</em></h2>
+        <p class="lede">Measured on a held-out, hand-checked set from each batch. The full QA report ships with the data.</p>
+        <div class="metric-grid" id="metrics"></div>
+      </div>
+    </section>
+
+    <section id="models">
+      <div class="wrap">
+        <p class="kicker"><b>[04]</b>Downstream</p>
+        <h2>Does it make robots better?</h2>
+        <p class="lede">We fine-tune vision-language-action models on our footage and teleoperation demos, then compare task success against the same model without it.</p>
+        <div id="model-results"></div>
+      </div>
+    </section>
+
+    <section id="sources">
+      <div class="wrap">
+        <p class="kicker"><b>[05]</b>Sources</p>
+        <h2 style="font-size:32px">Where the public figures come from.</h2>
+        <ol class="sources" id="source-list"></ol>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span><span class="logo" style="font-size:15px"><b>For</b>Human</span>&nbsp;&nbsp;Human data for physical AI</span>
+      <span><a href="index.html">Data shop</a> &middot; <a href="https://www.forhuman.in">www.forhuman.in</a></span>
+    </div>
+  </footer>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/benchmark.js"></script>
+</body>
+</html>

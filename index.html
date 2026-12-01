@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ForHuman Data Shop</title>
+  <meta name="description" content="Egocentric video of real work, mono and stereo, with 3D hand pose, head pose and captions. Delivered as MCAP with a Foxglove layout." />
+  <meta name="theme-color" content="#000000" />
+  <link rel="icon" href="https://www.forhuman.in/icon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Martian+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/site.css" />
+</head>
+<body>
+  <div id="draft-bar" hidden></div>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="logo" href="index.html"><b>For</b>Human<small>Data shop</small></a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
+      <nav class="nav" id="nav">
+        <a href="#configure">Configure</a>
+        <a href="#availability">Availability</a>
+        <a href="#delivery">Delivery</a>
+        <a href="benchmark.html">Benchmark</a>
+        <a href="#samples" class="btn btn-primary btn-sm">Request samples</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="wrap">
+        <p class="kicker"><b>[00]</b>Human data for physical AI</p>
+        <h1>Buy egocentric data<br /><em>of real work.</em></h1>
+        <p class="lede">First-person video of people at work, captured by our teams on stereo and mono head-cams, processed into 3D hand pose, head trajectory and verified labels. Delivered as MCAP, ready to open in Foxglove.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#configure">Build your dataset</a>
+          <a class="btn btn-ghost" href="#samples">Get MCAP samples</a>
+        </div>
+        <div class="stats" id="hero-stats"></div>
+      </div>
+    </section>
+
+    <!-- CONFIGURATOR -->
+    <section id="configure">
+      <div class="wrap">
+        <p class="kicker"><b>[01]</b>Configure</p>
+        <h2>Choose what you need.</h2>
+        <p class="lede">Pick the rig, the layers and the volume. The preview shows what each clip carries, and the summary checks it against what we have today.</p>
+
+        <div class="config">
+          <div class="preview" aria-label="Clip preview">
+            <div class="preview-head">
+              <span><span class="rec">&#9679;</span> <span id="pv-title">SESSION fh_kitchen_0142</span></span>
+              <span id="pv-spec"></span>
+            </div>
+            <canvas id="preview-canvas" width="960" height="600" role="img" aria-label="Schematic preview of a clip with the selected layers"></canvas>
+            <div class="preview-foot">
+              <div class="legend" id="pv-legend"></div>
+              <span>Schematic, not footage</span>
+            </div>
+          </div>
+
+          <div class="panel" id="options">
+            <div class="opt-group">
+              <div class="opt-title">Camera rig</div>
+              <div class="seg" id="opt-camera"></div>
+            </div>
+            <div class="opt-group">
+              <div class="opt-title">Layers <span class="hint">Pick one caption level</span></div>
+              <div class="stack" id="opt-layers"></div>
+            </div>
+            <div class="opt-group">
+              <div class="opt-title">Volume</div>
+              <div class="range-row">
+                <span class="range-val" id="vol-val">1k h</span>
+                <span class="mono muted" style="font-size:11px" id="vol-tier"></span>
+              </div>
+              <input type="range" id="opt-volume" min="0" max="8" step="1" value="2" aria-label="Volume in hours" />
+              <div class="ticks" id="vol-ticks"></div>
+            </div>
+            <div class="opt-group">
+              <div class="opt-title">Delivery format</div>
+              <div class="stack" id="opt-format"></div>
+            </div>
+            <div class="summary" id="summary" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AVAILABILITY -->
+    <section id="availability">
+      <div class="wrap">
+        <p class="kicker"><b>[02]</b>Availability</p>
+        <h2>What ships now, <em>and what follows.</em></h2>
+        <p class="lede">Total volume per variant, the hours ready to deliver today and the tranches still in capture or processing, with tentative dates.</p>
+        <div class="avail-grid" id="avail-grid"></div>
+        <p class="avail-foot" id="avail-foot"></p>
+      </div>
+    </section>
+
+    <!-- DELIVERY -->
+    <section id="delivery">
+      <div class="wrap">
+        <p class="kicker"><b>[03]</b>Delivery format</p>
+        <h2>One MCAP per session. <em>One layout to open it.</em></h2>
+        <p class="lede">Every capture session ships as a paired MCAP recording and Foxglove layout with the same base filename. Load both and the 3D scene and camera views are ready.</p>
+        <div class="tabs" role="tablist">
+          <button class="tab" role="tab" aria-selected="true" aria-controls="tp-files" id="t-files">Files</button>
+          <button class="tab" role="tab" aria-selected="false" aria-controls="tp-topics" id="t-topics">Topics</button>
+          <button class="tab" role="tab" aria-selected="false" aria-controls="tp-layout" id="t-layout">Layout JSON</button>
+        </div>
+        <div class="tabpanel" role="tabpanel" id="tp-files" aria-labelledby="t-files"></div>
+        <div class="tabpanel" role="tabpanel" id="tp-topics" aria-labelledby="t-topics" hidden></div>
+        <div class="tabpanel" role="tabpanel" id="tp-layout" aria-labelledby="t-layout" hidden></div>
+      </div>
+    </section>
+
+    <!-- SAMPLES -->
+    <section id="samples">
+      <div class="wrap split">
+        <div>
+          <p class="kicker"><b>[04]</b>Samples</p>
+          <h2>Try it in <em>your own stack.</em></h2>
+          <p class="lede">We send one or two sessions per variant as MCAP plus Foxglove layout JSON. Tell us what you are building and we will pick sessions that fit.</p>
+          <p class="mono muted" style="font-size:12px">Or write to us directly:<br /><span id="contact-line"></span></p>
+        </div>
+        <form class="panel" id="sample-form" style="padding:24px" novalidate>
+          <div class="form-grid">
+            <div class="field"><label for="s-name">Name</label><input id="s-name" name="name" required autocomplete="name" /></div>
+            <div class="field"><label for="s-email">Work email</label><input id="s-email" name="email" type="email" required autocomplete="email" /></div>
+            <div class="field full"><label for="s-company">Company or lab</label><input id="s-company" name="company" required autocomplete="organization" /></div>
+            <div class="field full">
+              <span class="label">Variants</span>
+              <div class="chips" id="s-variants"></div>
+            </div>
+            <div class="field full">
+              <label for="s-format">Format</label>
+              <select id="s-format" name="format"></select>
+            </div>
+            <div class="field full"><label for="s-use">What are you working on? (optional)</label><textarea id="s-use" name="useCase"></textarea></div>
+            <input class="hp" tabindex="-1" autocomplete="off" name="website" aria-hidden="true" />
+            <label class="check full field" style="grid-column:1/-1"><input type="checkbox" id="s-terms" required /> I accept the sample data terms. Samples are for evaluation only.</label>
+          </div>
+          <button class="btn btn-primary" type="submit" style="margin-top:18px;width:100%">Request samples</button>
+          <div class="form-msg" id="sample-msg" role="status"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span><span class="logo" style="font-size:15px"><b>For</b>Human</span>&nbsp;&nbsp;Human data for physical AI</span>
+      <span><a href="benchmark.html">Benchmark</a> &middot; <a href="https://www.forhuman.in">www.forhuman.in</a></span>
+    </div>
+  </footer>
+
+  <!-- Quote dialog -->
+  <dialog id="quote-dlg" aria-labelledby="quote-title">
+    <form id="quote-form" novalidate>
+      <div class="dlg-head">
+        <h3 id="quote-title">Request a quote</h3>
+        <button type="button" class="dlg-close" data-close>Close</button>
+      </div>
+      <div class="dlg-body">
+        <div class="sel-recap" id="quote-recap"></div>
+        <div class="form-grid">
+          <div class="field"><label for="q-name">Name</label><input id="q-name" name="name" required autocomplete="name" /></div>
+          <div class="field"><label for="q-email">Work email</label><input id="q-email" name="email" type="email" required autocomplete="email" /></div>
+          <div class="field"><label for="q-company">Company or lab</label><input id="q-company" name="company" required autocomplete="organization" /></div>
+          <div class="field"><label for="q-when">Needed by</label><input id="q-when" name="neededBy" type="date" /></div>
+          <div class="field full"><label for="q-notes">Notes (tasks, settings, anything specific)</label><textarea id="q-notes" name="notes"></textarea></div>
+          <input class="hp" tabindex="-1" autocomplete="off" name="website" aria-hidden="true" />
+        </div>
+        <button class="btn btn-primary" type="submit" style="margin-top:18px;width:100%">Send request</button>
+        <div class="form-msg" id="quote-msg" role="status"></div>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/preview.js"></script>
+  <script src="assets/js/shop.js"></script>
+</body>
+</html>
